@@ -21,7 +21,7 @@ use forge_critic::{
     Critic, Decision, Proposal as ForgeProposal, RuleId, Strength, Violation,
 };
 use lfi_corpus::Corpus;
-use lfi_critic::LfiCritic;
+use lfi_critic::{Critic as UpstreamCritic, LfiCritic};
 use lfi_policy::PolicyLibrary;
 
 /// Forge-side Critic backed by the upstream LFI substrate.
