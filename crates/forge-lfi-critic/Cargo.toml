@@ -1,0 +1,23 @@
+[package]
+name = "forge-lfi-critic"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Forge-side adapter that implements forge_critic::Critic via lfi_critic::Critic. Bridges Forge's proposal vocabulary to the generic LFI typed-transport types."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+forge-critic = { workspace = true }
+lfi-core = { workspace = true }
+lfi-critic = { workspace = true }
+lfi-policy = { workspace = true }
+lfi-corpus = { workspace = true }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

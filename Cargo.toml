@@ -1,0 +1,63 @@
+# Forge-LFI — downstream fork tailored for PlausiDen-Forge.
+#
+# This repo extends `PlausiDen-LFI` (the generic typed application
+# layer over the Neurosymbolic-Toolkit substrate) with Forge-
+# specific adapters: Critic implementations that understand
+# Forge's CmsSection / build-phase / design-token vocabulary;
+# Forge-specific NeuPSL rule libraries (WCAG, brand-voice,
+# typed-CMS invariants); curated HDC corpora of approved Loom
+# primitives for originality + similarity checks.
+#
+# ## Upstream → downstream sync
+#
+# `PlausiDen-LFI` is the upstream. To pull upstream improvements:
+#
+#     git remote add upstream https://github.com/thepictishbeast/PlausiDen-LFI
+#     git fetch upstream
+#     git merge upstream/main
+#     cargo build && cargo test
+#
+# Conflicts arise when Forge-specific adapters touch the same
+# files as upstream changes — resolve preserving the Forge
+# specialisations and re-running the test suite.
+#
+# ## Architecture
+#
+# This repo implements `forge-critic::Critic` (in PlausiDen-Forge)
+# via `lfi-critic::Critic` (in PlausiDen-LFI). The Forge binary
+# dispatches through `&dyn forge_critic::Critic`; the LFI
+# specialisation is wired only when forge-cli is built with the
+# `lfi` Cargo feature.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/forge-lfi-critic",
+    "crates/forge-lfi-policies",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.78"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/thepictishbeast/Forge-LFI"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Upstream: PlausiDen-LFI typed application layer.
+# Use a path dep when both repos are checked out side-by-side;
+# git dep when the downstream is published independently.
+lfi-core   = { git = "https://github.com/thepictishbeast/PlausiDen-LFI", branch = "main" }
+lfi-policy = { git = "https://github.com/thepictishbeast/PlausiDen-LFI", branch = "main" }
+lfi-corpus = { git = "https://github.com/thepictishbeast/PlausiDen-LFI", branch = "main" }
+lfi-critic = { git = "https://github.com/thepictishbeast/PlausiDen-LFI", branch = "main" }
+
+# Forge's Critic trait. Forge-LFI implements this via lfi-critic.
+forge-critic = { git = "https://github.com/thepictishbeast/PlausiDen-Forge", branch = "main" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
